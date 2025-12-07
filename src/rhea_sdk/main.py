@@ -7,6 +7,7 @@ from rhea_sdk.constances import TESTNET_CHAIN_ID, WRAP_NEAR_TESTNET_CONTRACT, WR
 from rhea_sdk.dcl import DCL
 from rhea_sdk.exceptions import AccountInitializationError, TransactionError, AccountHasNoTokensError, \
     AccountHasNoStateError, EmptyStorageBalance
+from rhea_sdk.lending.lending import Lending
 from rhea_sdk.utils.fastnear import FastNearClient
 
 
@@ -51,6 +52,11 @@ class Rhea:
     def dcl(self) -> DCL:
         """Returns a DCL interface instance."""
         return DCL(self)
+
+    @property
+    def lending(self) -> Lending:
+        """Returns a Lending interface instance."""
+        return Lending(self)
 
     @property
     def _fastnear(self) -> FastNearClient:
