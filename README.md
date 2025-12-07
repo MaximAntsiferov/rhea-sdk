@@ -74,6 +74,33 @@ async def main():
    max_input_amount = "0.5"
    await rhea.dcl.swap_by_output(wnear_contract, usdc_contract, pool_id, desired_output_amount, max_input_amount)
 
+   # Get account lending information
+   account_info = await rhea.lending.get_account()  # Current account
+   other_account_info = await rhea.lending.get_account("another_account.near")
+   
+   # Get asset information
+   wnear_asset_info = await rhea.lending.get_asset(wnear_contract)
+   usdc_asset_info = await rhea.lending.get_asset(usdc_contract)
+   
+   # Supply tokens as collateral
+   await rhea.lending.supply(
+     token_id=wnear_contract,
+     amount="10.5"  # Amount in human-readable format (e.g., "10.5" for 10.5 tokens)
+   )
+   
+   # Borrow tokens against collateral
+   await rhea.lending.borrow(
+     token_id=usdc_contract,
+     amount="100.0"  # Amount in human-readable format
+   )
+   
+   # Repay borrowed tokens
+   await rhea.lending.repay(
+     token_id=usdc_contract,
+     amount="50.0"  # Amount in human-readable format
+   )
+
+
 ```
 
 </details>
