@@ -11,3 +11,6 @@ RHEA_DCL_TESTNET_CONTRACT = "dclv2.ref-dev.testnet"
 RHEA_DCL_MAINNET_CONTRACT = "dclv2.ref-labs.near"
 DCL_POOL_FEE_LIST = [100, 400, 2000, 10000]
 CONSTANT_D = 1.0001
+
+LENDING_TESTNET_CONTRACT = "contract.1638481328.burrow.testnet"
+LENDING_MAINNET_CONTRACT = "contract.main.burrow.near"
